@@ -53,6 +53,7 @@ interface AnalysisResult {
     expat_friendly?: ExpatFriendly
     missing_info?: string[]
     image_analysis?: string
+    missing_on_photos?: string[]
 }
 
 type RiskClass = 'low' | 'medium' | 'high'
@@ -417,6 +418,26 @@ export default function Home() {
                         <div className="card">
                             <SectionTitle icon={<ImageIcon size={14} />}>Analiza zdjęć</SectionTitle>
                             <p className="image-analysis-text">{result.image_analysis}</p>
+
+                            {result.missing_on_photos && result.missing_on_photos.length > 0 && (
+                                <>
+                                    <div className="divider" style={{ marginTop: '1rem' }} />
+                                    <div className="missing-on-photos">
+                                        <p className="missing-photos-title">
+                                            <AlertTriangle size={14} />
+                                            Czego brakuje na zdjęciach w stosunku do opisu
+                                        </p>
+                                        <div className="missing-list">
+                                            {result.missing_on_photos.map((item, i) => (
+                                                <div key={i} className="missing-item missing-item--photo" id={`photo-missing-${i}`}>
+                                                    <span className="missing-icon missing-icon--orange"><X size={10} /></span>
+                                                    <span>{item}</span>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+                                </>
+                            )}
                         </div>
                     )}
                 </div>

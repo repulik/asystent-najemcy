@@ -36,7 +36,8 @@ Zwróć odpowiedź WYŁĄCZNIE w formacie JSON (bez markdown, bez \`\`\`json):
     "reason": "<wyjaśnienie>"
   },
   "missing_info": ["<brakująca kluczowa informacja>"],
-  "image_analysis": "<werdykt o zdjęciach lub 'Brak zdjęć do analizy'>"
+  "image_analysis": "<ogólny werdykt o zdjęciach lub 'Brak zdjęć do analizy'>",
+  "missing_on_photos": ["<element wspomniany w tekście, którego NIE WIDAĆ na zdjęciach, np. 'opis obiecuje balkon, brak zdjęć balkonu'>"]
 }
 
 ZASADY:
@@ -47,7 +48,8 @@ ZASADY:
 - real_cost: base_rent + admin_fees = estimated_total; jeśli brak danych użyj 'brak danych' lub dopisek '(szacunek)'
 - expat_friendly = false jeśli: umowa okazjonalna (trudna bez polskiego poręczyciela), 'tylko dla Polaków', wymagany meldunek, polska historia kredytowa
 - missing_info: lista luk (kaucja, prowizja, okres najmu, adres, opłaty admin, dostępność); [] jeśli wszystko podane
-- image_analysis: jeśli przesłano zdjęcia — oceń czy widać ślady AI, stockowe zdjęcia, niezgodność z opisem; jeśli brak — 'Brak zdjęć do analizy'
+- image_analysis: jeśli przesłano zdjęcia — ogólna ocena: ślady AI-generation, zdjęcia stockowe, ogólna wiarygodność; jeśli brak — 'Brak zdjęć do analizy'
+- missing_on_photos: jeśli przesłano zdjęcia — lista elementów wymienionych w tekście ogłoszenia, których NIE WIDAĆ na żadnym ze zdjęć; np. 'opis mówi o balkonie, brak zdjęć balkonu', 'opis obiecuje nowy sprzęt AGD, którego nie widać na zdjęciach', 'brak zdjęć łazienki/kuchni mimo opisu standardu wykończenia'; jeśli brak zdjęć lub brak rozbieżności — zwróć []
 
 SYGNAŁY SCAMU do sprawdzenia:
 - Nierealistycznie niska cena (np. 2-pokojowe w centrum Warszawy za <1500 zł)
@@ -60,6 +62,8 @@ SYGNAŁY SCAMU do sprawdzenia:
 - Kontakt tylko przez email / komunikatory
 
 Odpowiedź musi być TYLKO czystym JSON-em, zero tekstu przed lub po.`
+
+const MODEL = 'gemini-3.5-flash'
 
 export async function POST(req: NextRequest) {
   try {
@@ -86,7 +90,7 @@ export async function POST(req: NextRequest) {
 
     const genAI = new GoogleGenerativeAI(apiKey)
     const model = genAI.getGenerativeModel({
-      model: 'gemini-3.5-flash',
+      model: MODEL,
       systemInstruction: SYSTEM_PROMPT,
       generationConfig: {
         temperature: 0.2,
@@ -114,6 +118,7 @@ export async function POST(req: NextRequest) {
     }
 
     const result = await model.generateContent({ contents: [{ role: 'user', parts }] })
+
     const raw = result.response.text()
 
     let parsed

@@ -490,6 +490,33 @@ body {
   line-height: 1.6;
 }
 
+/* ── Missing on photos warning ── */
+.missing-on-photos {
+  margin-top: 0.25rem;
+}
+
+.missing-photos-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #f97316;
+  margin-bottom: 0.8rem;
+}
+
+.missing-item--photo {
+  color: var(--text);
+}
+
+.missing-icon--orange {
+  background: rgba(249, 115, 22, 0.15);
+  border-color: rgba(249, 115, 22, 0.4);
+  color: #fdba74;
+}
+
 /* Signals */
 .signals-list {
   display: flex;
