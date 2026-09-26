@@ -262,3 +262,4 @@ asystent-najemcy/
 - [ ] Eksport raportu analizy do PDF
 - [ ] Porównanie ogłoszeń z cenami rynkowymi
 - [ ] Integracja z portalami ogłoszeniowymi (OLX, Otodom) via scraping/API
+
