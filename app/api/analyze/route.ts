@@ -18,7 +18,9 @@ Zwróć odpowiedź WYŁĄCZNIE w formacie JSON (bez markdown, bez \`\`\`json):
     "price": "<cena czynszu z ogłoszenia lub 'brak danych'>",
     "area": "<metraż lub 'brak danych'>",
     "location": "<adres/dzielnica/miasto lub 'brak danych'>",
-    "contact": "<telefon/email/forma kontaktu lub 'brak danych'>"
+    "contact": "<telefon/email/forma kontaktu lub 'brak danych'>",
+    "city": "<nazwa miasta wyodrębniona z ogłoszenia, np. 'Warszawa', 'Kraków', 'Gdańsk' lub 'brak danych'>",
+    "district": "<dzielnica lub okolica wyodrębniona z ogłoszenia, np. 'Śródmieście', 'Mokotów', 'Stare Miasto' lub 'brak danych'>"
   },
   "risk_level": "NISKIE|SREDNIE|WYSOKIE",
   "confidence_percent": <0-100>,
@@ -42,6 +44,8 @@ Zwróć odpowiedź WYŁĄCZNIE w formacie JSON (bez markdown, bez \`\`\`json):
 
 ZASADY:
 - summary: wyciągnij konkrety wprost z tekstu, bez lania wody
+- summary.city: wyodrębnij MIASTO z tekstu ogłoszenia. Jeśli jest podane — wpisz dokładną nazwę miasta. Jeśli nie ma — 'brak danych'.
+- summary.district: wyodrębnij DZIELNICĘ lub OKOLICĘ z tekstu ogłoszenia. Jeśli jest podana — wpisz dokładną nazwę. Jeśli nie ma — 'brak danych'.
 - risk_level: NISKIE=brak sygnałów, SREDNIE=1-2 sygnały, WYSOKIE=3+ lub bardzo poważne
 - signals: wykryte wzorce scamu (może być pusta lista)
 - checklist_questions: 5-8 konkretnych pytań dla najemcy
