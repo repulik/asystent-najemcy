@@ -42,12 +42,12 @@ export default function LandingPage() {
             </span>
           </Link>
 
-          <Link href="/verifier" className="module-card module-card--soon" id="module-2">
+          <Link href="/verifier" className="module-card module-card--active" id="module-2">
             <div className="module-card-header">
               <span className="module-icon module-icon--teal">
                 <FileSearch size={28} />
               </span>
-              <span className="module-badge module-badge--soon">{t.module2Badge}</span>
+              <span className="module-badge module-badge--active">{t.module2Badge}</span>
             </div>
             <h2 className="module-title">{t.module2Title}</h2>
             <p className="module-desc">{t.module2Desc}</p>

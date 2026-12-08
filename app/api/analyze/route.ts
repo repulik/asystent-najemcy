@@ -49,7 +49,8 @@ ZASADY:
 - risk_level: NISKIE=brak sygnałów, SREDNIE=1-2 sygnały, WYSOKIE=3+ lub bardzo poważne
 - signals: wykryte wzorce scamu (może być pusta lista)
 - checklist_questions: 5-8 konkretnych pytań dla najemcy
-- real_cost: base_rent + admin_fees = estimated_total; jeśli brak danych użyj 'brak danych' lub dopisek '(szacunek)'
+- real_cost: podaj wyłącznie jawne miesięczne kwoty czynszu i opłat w postaci '2500 zł'. Jeśli brak jednoznacznej kwoty, wpisz 'brak danych'. Nie wliczaj kaucji. Nie traktuj braku informacji o opłatach jako zera.
+- Jeśli kwota kaucji nie jest znana, w missing_info wpisz 'Kaucja: nie podano kwoty'. Przy żądaniu przelewu przed oględzinami przytocz fragment ogłoszenia w signals i dodaj pytanie o oględziny przed wpłatą.
 - expat_friendly = false jeśli: umowa okazjonalna (trudna bez polskiego poręczyciela), 'tylko dla Polaków', wymagany meldunek, polska historia kredytowa
 - missing_info: lista luk (kaucja, prowizja, okres najmu, adres, opłaty admin, dostępność); [] jeśli wszystko podane
 - image_analysis: jeśli przesłano zdjęcia — ogólna ocena: ślady AI-generation, zdjęcia stockowe, ogólna wiarygodność; jeśli brak — 'Brak zdjęć do analizy'
@@ -66,6 +67,16 @@ SYGNAŁY SCAMU do sprawdzenia:
 - Kontakt tylko przez email / komunikatory
 
 Odpowiedź musi być TYLKO czystym JSON-em, zero tekstu przed lub po.`
+
+// The model extracts individual fees. The server owns the arithmetic.
+function monthlyAmount(value: unknown): number | undefined {
+  if (typeof value !== 'string') return
+  const match = value.trim().match(/^(\d+(?:[ \u00a0\u202f]\d{3})*)(?:[,.](\d{1,2}))?\s*(?:zł|pln)(?:\s*(?:\/\s*(?:mies\.?|miesiąc)|miesięcznie))?$/i)
+  if (!match) return
+  const whole = Number(match[1].replace(/\s/g, ''))
+  const cents = whole * 100 + Number((match[2] ?? '').padEnd(2, '0'))
+  return Number.isSafeInteger(cents) ? cents : undefined
+}
 
 const MODEL = 'gemini-3.5-flash'
 
@@ -137,6 +148,18 @@ export async function POST(req: NextRequest) {
       }
     }
 
+    if (parsed?.is_valid === true) {
+      const cost = parsed.real_cost
+      if (typeof cost?.base_rent !== 'string' || typeof cost.admin_fees !== 'string') {
+        return NextResponse.json({ error: 'Niepełne dane o kosztach w odpowiedzi modelu.' }, { status: 502 })
+      }
+      const rent = monthlyAmount(cost.base_rent)
+      const fees = monthlyAmount(cost.admin_fees)
+      const sum = rent === undefined || fees === undefined ? NaN : rent + fees
+      cost.estimated_total = Number.isSafeInteger(sum)
+        ? (sum / 100).toLocaleString('pl-PL', { useGrouping: false }) + ' zł/mies.'
+        : 'brak danych'
+    }
     return NextResponse.json(parsed)
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : 'Nieznany błąd'
