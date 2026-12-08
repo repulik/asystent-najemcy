@@ -118,3 +118,19 @@
   .law { border-left: 0; border-top: 1px solid var(--border); }
   .actions button { width: 100%; }
 }
+
+.summary, .topic {
+  padding: clamp(1rem, 3vw, 1.45rem);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.summary p, .topic > p { margin: .55rem 0; color: var(--text-muted); }
+.summary button { margin-top: .55rem; }
+.topic summary { cursor: pointer; font-weight: 650; }
+.topic summary span { margin-left: .65rem; color: var(--lease-accent); font-size: .88rem; }
+.topic > article { margin-top: .85rem; }
+.evidence { list-style: none; }
+.evidence li + li { margin-top: .85rem; padding-top: .85rem; border-top: 1px solid var(--border); }
+.evidence p { margin-top: .35rem; font-size: .87rem; color: var(--text-muted); }

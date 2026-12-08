@@ -91,7 +91,7 @@ export const pl: Translations = {
   module1Desc: 'Wklej treść ogłoszenia — AI przeanalizuje je pod kątem sygnałów oszustwa, oszacuje koszty i oceni wiarygodność.',
   module1Badge: 'Aktywny',
   module2Title: 'Moduł 2: Weryfikator Prawny Umów',
-  module2Desc: 'Sprawdź zapisy o kaucji i naprawach w PDF i porównaj je z fragmentami polskich przepisów.',
+  module2Desc: 'Sprawdź warunki umowy PDF i porównaj wybrane postanowienia z polskimi przepisami.',
   module2Badge: 'Prototyp',
 
   statsTitle: 'Statystyki Systemu',
@@ -163,7 +163,7 @@ export const en: Translations = {
   module1Desc: 'Paste the listing text — AI will analyze it for scam signals, estimate costs, and assess credibility.',
   module1Badge: 'Active',
   module2Title: 'Module 2: Legal Contract Verifier',
-  module2Desc: 'Review deposit and repair clauses in a Polish PDF lease alongside statutory excerpts.',
+  module2Desc: 'Review a Polish PDF lease and compare key clauses with statutory sources.',
   module2Badge: 'Prototype',
 
   statsTitle: 'System Statistics',
